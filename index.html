@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learning Plan 2 EDS - Ekspedisi Kendali Diri</title>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ==========================================================================
+           CSS INTERNAL - TEMA MOUNTAIN CLIMBING / EKSPEDISI PUNCAK
+           Warna Utama: Forest Green, Sunset Orange, Gold
+           ========================================================================== */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { 
+            background-color: #08110b; /* Very dark green/black */
+            color: #e2e8f0; 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            padding: 16px; 
+            display: flex; 
+            justify-content: center; 
+            min-height: 100vh; 
+        }
+
+        .app-container { 
+            width: 100%; 
+            max-width: 650px; 
+            background-color: #111d16; /* Dark Forest Green */
+            border-radius: 20px; 
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7); 
+            border: 1px solid #203b29; 
+            position: relative;
+            overflow: hidden;
+            padding-bottom: 24px;
+        }
+
+        /* Hero Vector Area (Gunung & Senja) */
+        .hero-vector-container {
+            width: 100%;
+            height: 180px;
+            background: linear-gradient(to bottom, #431407, #08110b);
+            position: relative;
+            overflow: hidden;
+            border-bottom: 3px solid #ea580c; /* Sunset Orange border */
+        }
+
+        .hero-svg {
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Konten Utama */
+        .content-wrapper { padding: 0 24px; margin-top: -20px; position: relative; z-index: 10; }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #08110b; }
+        ::-webkit-scrollbar-thumb { background: #ea580c; border-radius: 3px; }
+
+        /* Header Area */
+        .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+        .badge-item-top { 
+            font-size: 9px; font-weight: 800; padding: 6px 12px; border-radius: 8px; 
+            letter-spacing: 0.5px; text-transform: uppercase; font-family: 'Outfit', sans-serif;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.5);
+        }
+        .badge-eds { background-color: #ea580c; color: #fff; } /* Orange */
+
+        h1 { font-family: 'Outfit', sans-serif; font-size: 26px; font-weight: 900; color: #f8fafc; margin-bottom: 12px; line-height: 1.2; text-shadow: 0 4px 10px rgba(0,0,0,0.8);}
+        
+        /* Profil Pendaki Card */
+        .profile-card { background: rgba(8, 17, 11, 0.8); border: 1px solid #203b29; padding: 12px 16px; border-radius: 12px; display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; cursor: pointer; transition: 0.2s; box-shadow: 0 4px 10px rgba(0,0,0,0.3);}
+        .profile-card:hover { border-color: #ea580c; background: rgba(32, 59, 41, 0.8); }
+        .profile-info { display: flex; align-items: center; gap: 12px; }
+        .avatar-circle { width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(135deg, #ea580c, #facc15); color: #08110b; font-family: 'Outfit', sans-serif; font-weight: 900; font-size: 18px; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(234, 88, 12, 0.5);}
+        .profile-name { font-size: 14px; font-weight: 700; color: #fff; margin-bottom: 2px;}
+        .profile-nik { font-size: 11px; color: #94a3b8; font-family: 'Outfit', sans-serif; letter-spacing: 0.5px;}
+        
+        .kompetensi-box { background-color: rgba(32, 59, 41, 0.8); border-left: 4px solid #facc15; padding: 16px; border-radius: 0 12px 12px 0; margin-bottom: 24px;}
+        .kompetensi-title { font-size: 11px; color: #facc15; font-weight: 800; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1px;}
+        .kompetensi-desc { font-size: 13px; color: #e2e8f0; line-height: 1.5; }
+        .kompetensi-desc ul { margin-top: 6px; padding-left: 18px; }
+        .kompetensi-desc li { margin-bottom: 4px; }
+
+        /* Banner Instruksi */
+        .instruction-banner { background-color: rgba(234, 88, 12, 0.1); border: 1px dashed rgba(234, 88, 12, 0.4); padding: 16px; border-radius: 12px; margin-bottom: 24px; font-size: 13px; line-height: 1.5; color: #cbd5e1; }
+        .instruction-banner b { color: #f97316; }
+
+        /* Dashboard Metrics (Altimeter) */
+        .dashboard-panel { background: #16271d; border: 1px solid #203b29; border-radius: 16px; padding: 20px; margin-bottom: 24px; display: flex; align-items: center; justify-content: space-between; gap: 20px; box-shadow: 0 10px 20px rgba(0,0,0,0.4);}
+        
+        /* Radial Progress Bar */
+        .radar-container { position: relative; width: 90px; height: 90px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; background: #0f1c14; border-radius: 50%; box-shadow: inset 0 0 15px rgba(0,0,0,0.8);}
+        .circular-chart { display: block; margin: 0 auto; max-width: 100%; max-height: 100%; transform: rotate(-90deg);}
+        .circle-bg { fill: none; stroke: #203b29; stroke-width: 3; }
+        .circle { fill: none; stroke-width: 3.5; stroke-linecap: round; transition: stroke-dasharray 0.8s cubic-bezier(0.4, 0, 0.2, 1); }
+        .color-orange { stroke: #ea580c; filter: drop-shadow(0 0 4px rgba(234, 88, 12, 0.6)); }
+        .radar-text { position: absolute; font-family: 'Outfit', sans-serif; font-size: 22px; font-weight: 800; color: #fff; }
+
+        .metrics-container { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .metric-box { background-color: #0f1c14; border: 1px solid #203b29; padding: 12px; border-radius: 10px; text-align: center; }
+        .metric-val { font-family: 'Outfit', sans-serif; font-size: 20px; font-weight: 800; color: #f8fafc; margin-bottom: 2px;}
+        .metric-lbl { font-size: 9px; color: #94a3b8; text-transform: uppercase; font-weight: 800; letter-spacing: 0.5px;}
+
+        /* Lencana Pencapaian */
+        .badges-section { background-color: #16271d; border: 1px solid #203b29; border-radius: 16px; padding: 20px 16px; margin-bottom: 24px; position: relative;}
+        .badges-section::before { content: 'LENCANA EKSPLORASI'; position: absolute; top: -10px; left: 20px; background-color: #08110b; padding: 2px 10px; font-size: 10px; color: #facc15; font-weight: 800; letter-spacing: 1px; border-radius: 4px; border: 1px solid #203b29;}
+        .badge-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .badge-item { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 12px; background-color: rgba(15, 28, 20, 0.8); border: 1px solid #203b29; opacity: 0.4; transition: all 0.3s; filter: grayscale(100%);}
+        .badge-item.unlocked { opacity: 1; border-color: #ea580c; background-color: rgba(234, 88, 12, 0.1); filter: grayscale(0%); box-shadow: 0 4px 15px rgba(234, 88, 12, 0.15);}
+        .badge-icon { width: 40px; height: 40px; background-color: #08110b; border: 1px solid #203b29; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; color: #facc15;}
+        .badge-info p { font-size: 11px; font-weight: 800; color: #f8fafc; line-height: 1.2; text-transform: uppercase; margin-bottom: 4px;}
+        .badge-info span { font-size: 10px; color: #94a3b8; }
+
+        /* Misi Checklist Card */
+        .misi-card { background-color: transparent; margin-bottom: 24px; }
+        .misi-card-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #203b29; padding-bottom: 12px; margin-bottom: 20px; }
+        .misi-card-header h2 { font-family: 'Outfit', sans-serif; font-size: 18px; font-weight: 800; color: #facc15; letter-spacing: 1px; display: flex; align-items: center; gap: 8px;}
+        .misi-status { font-family: 'Outfit', sans-serif; font-size: 11px; color: #08110b; font-weight: 900; background: #facc15; padding: 4px 12px; border-radius: 6px; letter-spacing: 0.5px;}
+
+        /* Header Pos/Sektor */
+        .protocol-title { font-family: 'Outfit', sans-serif; font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; margin: 28px 0 12px 0; display: flex; align-items: center; gap: 8px; color: #ea580c; background: rgba(234, 88, 12, 0.1); padding: 8px 12px; border-radius: 6px; border-left: 3px solid #ea580c;}
+        .protocol-title:first-of-type { margin-top: 0; }
+        .protocol-title i { font-size: 16px; }
+
+        /* Checklist Row */
+        .checklist-row { display: flex; align-items: flex-start; padding: 16px; background-color: #16271d; border: 1px solid #203b29; border-radius: 10px; margin-bottom: 10px; cursor: pointer; transition: all 0.2s; box-shadow: 0 4px 6px rgba(0,0,0,0.2);}
+        .checklist-row:hover { background-color: #1a2f22; border-color: #ea580c; transform: translateY(-1px);}
+        .checklist-row input { position: absolute; opacity: 0; }
+        
+        /* Checkbox Kotak Kuat */
+        .box-indicator { width: 22px; height: 22px; border: 2px solid #475569; border-radius: 6px; margin-right: 16px; margin-top: 2px; flex-shrink: 0; position: relative; transition: all 0.2s; background: #08110b;}
+        .checklist-row input:checked ~ .box-indicator { background-color: #ea580c; border-color: #f97316; box-shadow: 0 0 10px rgba(234, 88, 12, 0.5);}
+        .box-indicator:after { content: "✓"; position: absolute; color: white; font-size: 14px; font-weight: 900; top: -1px; left: 3px; display: none; }
+        .checklist-row input:checked ~ .box-indicator:after { display: block; }
+        
+        .item-text { font-size: 14px; color: #cbd5e1; line-height: 1.5; transition: all 0.2s; }
+        .checklist-row input:checked ~ .item-text { color: #64748b; text-decoration: line-through; }
+
+        /* Form Input Kustom */
+        .form-group { text-align: left; margin-bottom: 16px; }
+        .form-label { display: block; font-size: 11px; font-weight: 700; color: #94a3b8; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px;}
+        .form-input { width: 100%; padding: 14px; border-radius: 8px; background-color: #08110b; border: 1px solid #203b29; color: #f8fafc; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; outline: none; transition: 0.3s; }
+        .form-input:focus { border-color: #ea580c; box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.2); }
+
+        /* Footer & Buttons */
+        .footer-actions { display: flex; gap: 12px; margin-top: 30px; flex-wrap: wrap; }
+        .btn { flex: 1; min-width: 140px; padding: 14px; font-size: 12px; font-family: 'Outfit', sans-serif; font-weight: 800; border-radius: 8px; border: none; cursor: pointer; text-align: center; text-transform: uppercase; transition: all 0.2s; display: flex; justify-content: center; align-items: center; gap: 8px; letter-spacing: 1px;}
+        .btn-reset { background-color: #203b29; color: #cbd5e1; }
+        .btn-reset:hover { background-color: #2d5239; color: #fff;}
+        .btn-save { background-color: #ea580c; color: #fff; box-shadow: 0 4px 15px rgba(234, 88, 12, 0.4);}
+        .btn-save:hover { background-color: #f97316; transform: translateY(-2px);}
+        
+        .copyright { text-align: center; margin-top: 30px; font-size: 10px; color: #475569; border-top: 1px dashed #203b29; padding-top: 16px; font-family: 'Outfit', sans-serif; letter-spacing: 1px;}
+
+        /* Modal Kustom & Toast */
+        .modal-bg { position: fixed; inset: 0; background-color: rgba(8, 17, 11, 0.9); backdrop-filter: blur(5px); display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: 0.3s; z-index: 100; padding: 16px;}
+        .modal-bg.show { opacity: 1; pointer-events: auto; }
+        .modal-content { background-color: #111d16; border: 1px solid #ea580c; padding: 24px; border-radius: 16px; width: 100%; max-width: 380px; text-align: center; box-shadow: 0 10px 40px rgba(234, 88, 12, 0.3);}
+        
+        .toast-box { position: fixed; bottom: 20px; left: 50%; transform: translate(-50%, 100px); background-color: #ea580c; color: #fff; padding: 12px 24px; font-size: 12px; font-weight: 800; border-radius: 8px; transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); opacity: 0; z-index: 200; box-shadow: 0 10px 20px rgba(0,0,0,0.5); font-family: 'Outfit', sans-serif; letter-spacing: 1px;}
+        .toast-box.show { transform: translate(-50%, 0); opacity: 1; }
+    </style>
+</head>
+<body>
+
+    <!-- Dialog Box: Registrasi Pendaki (Login/Profile) -->
+    <div id="login-modal" class="modal-bg">
+        <div class="modal-content" style="text-align: left;">
+            <div style="text-align: center; font-size: 40px; color: #ea580c; margin-bottom: 12px;"><i class="fa-solid fa-mountain-sun"></i></div>
+            <h2 style="font-family: 'Outfit', sans-serif; font-size: 20px; font-weight: 900; color: #fff; text-align: center; margin-bottom: 8px;">REGISTRASI BASECAMP</h2>
+            <p style="font-size: 13px; color: #94a3b8; text-align: center; margin-bottom: 24px; line-height: 1.5;">Masukkan identitas Anda untuk mencetak log ekspedisi dan memulai pendakian ini.</p>
+            
+            <div class="form-group">
+                <label class="form-label">Nama Lengkap</label>
+                <input type="text" id="input-nama" class="form-input" placeholder="Ketik nama Anda di sini..." autocomplete="off">
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">NIK Karyawan</label>
+                <input type="number" id="input-nik" class="form-input" placeholder="Ketik NIK Anda..." autocomplete="off">
+            </div>
+            
+            <button onclick="saveProfile()" class="btn btn-save" style="width: 100%; margin-top: 12px; padding: 16px;">MULAI PENDAKIAN <i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+    </div>
+
+    <!-- Dialog Box Reset (Kembali ke Basecamp) -->
+    <div id="reset-modal" class="modal-bg">
+        <div class="modal-content">
+            <div style="font-size: 36px; color: #ea580c; margin-bottom: 12px;"><i class="fa-solid fa-tent"></i></div>
+            <p style="font-family: 'Outfit', sans-serif; font-size: 18px; font-weight: 800; margin-bottom: 8px; color: #fff; letter-spacing: 1px;">KEMBALI KE BASECAMP?</p>
+            <p style="font-size: 13px; color: #94a3b8; margin-bottom: 24px; line-height: 1.5;">Apakah Anda yakin ingin menghapus seluruh jejak misi dan mengulang perjalanan dari awal?</p>
+            <div style="display: flex; gap: 10px;">
+                <button onclick="closeModal()" class="btn btn-reset">BATAL</button>
+                <button onclick="confirmReset()" class="btn btn-save" style="background-color: #ea580c;">YA, ULANGI</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast-alert" class="toast-box"><i class="fa-solid fa-map-location-dot"></i> JEJAK TEREKAM!</div>
+
+    <div class="app-container">
+        
+        <!-- HERO VECTOR (INLINE SVG: PEGUNUNGAN SENJA) -->
+        <div class="hero-vector-container">
+            <svg viewBox="0 0 800 250" preserveAspectRatio="none" class="hero-svg" xmlns="http://www.w3.org/2000/svg">
+                <!-- Sun -->
+                <circle cx="400" cy="140" r="70" fill="#f97316" opacity="0.9"/>
+                <!-- Background Mountains -->
+                <path d="M-100 250 L150 80 L400 250 Z" fill="#064e3b" opacity="0.6"/>
+                <path d="M350 250 L600 60 L850 250 Z" fill="#064e3b" opacity="0.6"/>
+                <!-- Foreground Mountains -->
+                <path d="M-50 250 L250 110 L550 250 Z" fill="#022c22"/>
+                <path d="M400 250 L650 140 L900 250 Z" fill="#022c22"/>
+                <!-- Snow Caps -->
+                <path d="M150 80 L195 110 L150 135 L105 110 Z" fill="#facc15" opacity="0.3"/>
+                <path d="M600 60 L645 100 L600 120 L555 100 Z" fill="#facc15" opacity="0.3"/>
+                <path d="M250 110 L295 140 L250 160 L205 140 Z" fill="#facc15" opacity="0.5"/>
+            </svg>
+        </div>
+
+        <div class="content-wrapper">
+            <!-- HEADER UTAMA -->
+            <header class="main-header" style="margin-top: 16px;">
+                <div class="badge-row">
+                    <span class="badge-item-top badge-eds">Level Senior Clerk</span>
+                    <span class="badge-item-top" style="background:#203b29; color:#facc15; border:1px solid #facc15;">Learning Plan 2</span>
+                </div>
+                <h1>EKSPEDISI PUNCAK KENDALI DIRI</h1>
+                
+                <!-- KARTU PROFIL PENDAKI -->
+                <div class="profile-card" onclick="openLoginModal()" title="Klik untuk mengedit profil">
+                    <div class="profile-info">
+                        <div class="avatar-circle" id="avatar-initial">?</div>
+                        <div>
+                            <div class="profile-name" id="display-nama">Nama Pendaki</div>
+                            <div class="profile-nik" id="display-nik">NIK: -</div>
+                        </div>
+                    </div>
+                    <div style="color: #ea580c; font-size: 14px;"><i class="fa-solid fa-pen-to-square"></i></div>
+                </div>
+
+                <div class="kompetensi-box">
+                    <p class="kompetensi-title"><i class="fa-solid fa-map"></i> Peta Sasaran (Kompetensi Level 2)</p>
+                    <div class="kompetensi-desc">
+                        <ul>
+                            <li>Mengendalikan emosi saat menghadapi gangguan ringan atau kritik.</li>
+                            <li>Tetap tenang dan rasional dalam situasi penuh tekanan atau konflik.</li>
+                        </ul>
+                    </div>
+                </div>
+            </header>
+
+            <!-- PETUNJUK -->
+            <div class="instruction-banner">
+                <i class="fa-solid fa-compass" style="color: #ea580c; font-size: 16px; margin-bottom:4px;"></i><br>
+                <b>PANDUAN NAVIGASI LAPANGAN:</b><br>
+                Tandai jejak log ekspedisi di bawah ini <u>HANYA JIKA</u> Anda telah berhasil mempraktikkannya secara nyata di area kerja (toko, kantor, pabrik, DC). Lanjutkan pendakian hingga mencapai puncak 100%.
+            </div>
+
+            <!-- DASHBOARD METRICS (ALTIMETER) -->
+            <div class="dashboard-panel">
+                <div class="radar-container">
+                    <svg viewBox="0 0 36 36" class="circular-chart color-orange">
+                        <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                        <path class="circle" id="radar-progress" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                    </svg>
+                    <div class="radar-text" id="percent-txt">0%</div>
+                </div>
+                <div class="metrics-container">
+                    <div class="metric-box">
+                        <div class="metric-val" id="total-checked">0/15</div>
+                        <div class="metric-lbl">Jejak Selesai</div>
+                    </div>
+                    <div class="metric-box">
+                        <div class="metric-val" id="sektor-lulus">0/4</div>
+                        <div class="metric-lbl">Pos Terlewati</div>
+                    </div>
+                    <div class="metric-box" style="grid-column: span 2; background: rgba(234, 88, 12, 0.1); border-color: #ea580c;">
+                        <div class="metric-val" id="rank-title" style="color: #ea580c; font-size: 16px;">PEJALAN KAKI</div>
+                        <div class="metric-lbl" style="color: #facc15;">Status Pendaki</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LENCANA -->
+            <div class="badges-section">
+                <div class="badge-grid">
+                    <div id="badge-1" class="badge-item">
+                        <div class="badge-icon"><i class="fa-solid fa-ear-listen"></i></div>
+                        <div class="badge-info"><p>Telinga Dingin</p><span>Pos 1 Terlewati</span></div>
+                    </div>
+                    <div id="badge-2" class="badge-item">
+                        <div class="badge-icon"><i class="fa-solid fa-shield-dog"></i></div>
+                        <div class="badge-info"><p>Penjaga Martabat</p><span>Pos 2 Terlewati</span></div>
+                    </div>
+                    <div id="badge-3" class="badge-item">
+                        <div class="badge-icon"><i class="fa-solid fa-brain"></i></div>
+                        <div class="badge-info"><p>Pakar Logika</p><span>Pos 3 Terlewati</span></div>
+                    </div>
+                    <div id="badge-4" class="badge-item">
+                        <div class="badge-icon"><i class="fa-solid fa-bolt"></i></div>
+                        <div class="badge-info"><p>Eksekutor Taktis</p><span>Pos 4 Terlewati</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MONITOR BOARD (LIST CHECKLIST) -->
+            <div class="misi-card">
+                <div class="misi-card-header">
+                    <h2><i class="fa-solid fa-list-ul"></i> LOG PERJALANAN</h2>
+                    <span class="misi-status" id="day-pct">0/15 TUNTAS</span>
+                </div>
+
+                <!-- POS 1: IP 3 -->
+                <p class="protocol-title"><i class="fa-solid fa-location-dot"></i> POS 1: Filter Kritik & Emosi (IP 3)</p>
+                <label class="checklist-row">
+                    <input type="checkbox" id="check-1-1" onchange="toggleTask('1.1')"><span class="box-indicator"></span>
+                    <span class="item-text">Saya menyadari "Tombol Emosi" mana yang sedang tersentuh (Fakta, Orang, atau Harga Diri) saat menerima kritik.</span>
+                </label>
+                <label class="checklist-row">
+                    <input type="checkbox" id="check-1-2" onchange="toggleTask('1.2')"><span class="box-indicator"></span>
+                    <span class="item-text">Saya menahan diri untuk tidak langsung membantah ("ngegas") saat menerima masukan kerja dari atasan/rekan.</span>
+                </label>
+                <label class="checklist-row">
+                    <input type="checkbox" id="check-1-3" onchange="toggleTask('1.3')"><span class="box-indicator"></span>
+                    <span class="item-text">Saya menerapkan langkah "Dengarkan Sampai Titik" tanpa memotong pembicaraan lawan bicara.</span>
+                </label>
+                <label class="checklist-row">
+                    <input type="checkbox" id="check-1-4" onchange="toggleTask('1.4')"><span class="box-indicator"></span>
+                    <span class="item-text">Saya memisahkan antara emosi lawan bicara dengan "data/fakta" dari kritik yang disampaikan (Filter Data 3D).</span>
+                </label>
+
+                <!-- POS 2: IP 4 -->
+                <p class="protocol-title"><i class="fa-solid fa-location-dot"></i> POS 2: Garis Batas Profesional (IP 4)</p>
+                <label class="checklist-row">
+                    <input type="checkbox" id="check-2-1" onchange="toggleTask('2.1')"><span class="box-indicator"></span>
+                    <span class="item-text">Saya berhasil membedakan mana yang merupakan "Kritik Kerjaan" dan mana yang merupakan "Hinaan Pribadi".</span>
+                </label>
+                <label class="checklist-row">
+                    <input type="checkbox" id="check-2-2" onchange="toggleTask('2.2')"><span class="box-indicator"></span>
+                    <span class="item-text">Saya menegaskan "Garis Batas" kewajaran dalam hati dan menolak pasrah saat menerima kata-kata kasar.</span>
+                </label>
+                <label class="checklist-row">
+                    <input type="checkbox" id="check-2-3" onchange="toggleTask('2.3')"><span class="box-indicator"></span>
+                    <span class="item-text">Saya merumuskan minimal satu fakta objektif (Huruf S dari metode SAPA) terkait perilaku tidak pantas rekan kerja.</span>
+                </label>
+                <label class="checklist-row">
+                    <input type="checkbox" id="check-2-4" onchange="toggleTask('2.4')"><span class="box-indicator"></span>
+                    <span class="item-text">Saya menegur perilaku kasar tersebut secara sopan dan tegas tanpa menggunakan nada emosi tinggi.</span>
+                </label>
+
+                <!-- POS 3: IP 5 -->
+                <p class="protocol-title"><i class="fa-solid fa-location-dot"></i> POS 3: Fakta Logika & Fokus (IP 5)</p>
+                <label class="checklist-row">
+                    <input type="checkbox" id="check-3-1" onchange="toggleTask('3.1')"><span class="box-indicator"></span>
+                    <span class="item-text">Saya tidak langsung bereaksi saat ada kendala, melainkan mencatat satu kalimat faktanya saja tanpa bumbu emosi.</span>
+                </label>
+                <label class="checklist-row">
+                    <input type="checkbox" id="check-3-2" onchange="toggleTask('3.2')"><span class="box-indicator"></span>
+                    <span class="item-text">Saya melakukan "Jeda Fisik" (menjauhkan tangan) selama 3 detik penuh saat mendadak sistem error atau ada krisis.</span>
+                </label>
+                <label class="checklist-row">
+                    <input type="checkbox" id="check-3-3" onchange="toggleTask('3.3')"><span class="box-indicator"></span>
+                    <span class="item-text">Saya fokus mencari jalan keluar/solusi logis alih-alih overthinking tentang dampak buruk dari masalah tersebut.</span>
+                </label>
+
+                <!-- POS 4: IP 6 -->
+                <p class="protocol-title"><i class="fa-solid fa-location-dot"></i> POS 4: Manajemen Krisis & Prioritas (IP 6)</p>
+                <label class="checklist-row">
+                    <input type="checkbox" id="check-4-1" onchange="toggleTask('4.1')"><span class="box-indicator"></span>
+                    <span class="item-text">Saya menerapkan "Jeda Satu Menit" murni untuk menenangkan pikiran sebelum memberi instruksi saat krisis.</span>
+                </label>
+                <label class="checklist-row">
+                    <input type="checkbox" id="check-4-2" onchange="toggleTask('4.2')"><span class="box-indicator"></span>
+                    <span class="item-text">Saya menahan diri dari membuat keputusan impulsif (reaktif) ketika ditekan oleh tenggat waktu (deadline).</span>
+                </label>
+                <label class="checklist-row">
+                    <input type="checkbox" id="check-4-3" onchange="toggleTask('4.3')"><span class="box-indicator"></span>
+                    <span class="item-text">Saya berhenti 10 detik dan memilih SATU tugas paling penting untuk dibereskan terlebih dahulu (Teknik Prioritas).</span>
+                </label>
+                <label class="checklist-row">
+                    <input type="checkbox" id="check-4-4" onchange="toggleTask('4.4')"><span class="box-indicator"></span>
+                    <span class="item-text">Saya menyelesaikan satu prioritas masalah tersebut hingga tuntas sebelum berpindah ke urusan lain.</span>
+                </label>
+            </div>
+
+            <!-- ACTION CONTROLS -->
+            <div class="footer-actions">
+                <button onclick="openModal()" class="btn btn-reset"><i class="fa-solid fa-rotate-left"></i> Ulangi Peta</button>
+                <button onclick="salinProgress()" class="btn btn-save"><i class="fa-solid fa-paper-plane"></i> Kirim Laporan</button>
+                <button onclick="window.print()" class="btn btn-reset" style="background:transparent; border:1px solid #203b29;"><i class="fa-solid fa-print"></i> Cetak</button>
+            </div>
+
+            <footer class="copyright">
+                SYS-VER: EDS.LP2.EXPEDITION.2026 // EDUCATION & TRAINING DEPT
+            </footer>
+        </div>
+    </div>
+
+    <!-- LOGIKA CORE CONTROLLER -->
+    <script>
+        // Key Storage Unik untuk Learning Plan 2 (Mountain Theme dengan Profil)
+        const KEY = 'eds_lp2_mountain_v2';
+        
+        const emptyData = () => ({
+            '1.1': false, '1.2': false, '1.3': false, '1.4': false, // Pos 1
+            '2.1': false, '2.2': false, '2.3': false, '2.4': false, // Pos 2
+            '3.1': false, '3.2': false, '3.3': false,               // Pos 3
+            '4.1': false, '4.2': false, '4.3': false, '4.4': false  // Pos 4
+        });
+
+        // Modifikasi state untuk menyimpan profil (Nama & NIK)
+        let state = { 
+            profile: { nama: '', nik: '' },
+            data: emptyData() 
+        };
+
+        window.onload = function() {
+            try {
+                const local = localStorage.getItem(KEY);
+                if (local) {
+                    const parsed = JSON.parse(local);
+                    // Mencegah error jika data lama tidak punya object 'profile'
+                    if(parsed.data) state.data = parsed.data;
+                    if(parsed.profile) state.profile = parsed.profile;
+                }
+            } catch (e) {}
+            
+            // Render UI
+            Object.keys(emptyData()).forEach(taskId => {
+                const checkbox = document.getElementById(`check-${taskId.replace('.','-')}`);
+                if(checkbox) checkbox.checked = state.data[taskId];
+            });
+            
+            checkProfile();
+            updateGlobal();
+        };
+
+        function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+
+        function showToast(msg) {
+            const t = document.getElementById('toast-alert');
+            t.innerHTML = `<i class="fa-solid fa-map-location-dot"></i> ${msg}`; 
+            t.classList.add('show');
+            setTimeout(() => t.classList.remove('show'), 2500);
+        }
+
+        // ================= PROFILE LOGIC =================
+        function checkProfile() {
+            // Jika belum ada nama/NIK, munculkan pop-up registrasi
+            if(!state.profile.nama || !state.profile.nik) {
+                document.getElementById('login-modal').classList.add('show');
+            } else {
+                updateProfileUI();
+            }
+        }
+
+        function openLoginModal() {
+            // Isi form dengan data yang sudah ada (jika mau ngedit)
+            document.getElementById('input-nama').value = state.profile.nama || '';
+            document.getElementById('input-nik').value = state.profile.nik || '';
+            document.getElementById('login-modal').classList.add('show');
+        }
+
+        function saveProfile() {
+            const nama = document.getElementById('input-nama').value.trim();
+            const nik = document.getElementById('input-nik').value.trim();
+            
+            if(!nama || !nik) {
+                showToast('Nama dan NIK tidak boleh kosong!');
+                return;
+            }
+
+            state.profile.nama = nama;
+            state.profile.nik = nik;
+            save();
+            updateProfileUI();
+            
+            document.getElementById('login-modal').classList.remove('show');
+            showToast('Identitas Pendaki Tersimpan!');
+        }
+
+        function updateProfileUI() {
+            document.getElementById('display-nama').innerText = state.profile.nama || 'Nama Pendaki';
+            document.getElementById('display-nik').innerText = `NIK: ${state.profile.nik || '-'}`;
+            if(state.profile.nama) {
+                // Ambil huruf pertama untuk Avatar
+                document.getElementById('avatar-initial').innerText = state.profile.nama.charAt(0).toUpperCase();
+            }
+        }
+        // =================================================
+
+        function openModal() { document.getElementById('reset-modal').classList.add('show'); }
+        function closeModal() { document.getElementById('reset-modal').classList.remove('show'); }
+        
+        function confirmReset() {
+            // Yang di-reset hanya data checklist-nya saja, profil tetap aman
+            state.data = emptyData();
+            save(); 
+            
+            Object.keys(emptyData()).forEach(taskId => {
+                const checkbox = document.getElementById(`check-${taskId.replace('.','-')}`);
+                if(checkbox) checkbox.checked = false;
+            });
+            
+            updateGlobal(); 
+            closeModal();
+            showToast('JEJAK DIHAPUS!');
+        }
+
+        function toggleTask(id) {
+            state.data[id] = document.getElementById(`check-${id.replace('.','-')}`).checked;
+            save(); 
+            updateGlobal();
+            showToast('JEJAK TEREKAM!');
+        }
+
+        function updateGlobal() {
+            const d = state.data;
+            let total = Object.values(d).filter(v => v).length;
+            
+            let p1 = true, p2 = true, p3 = true, p4 = true;
+            if (!d['1.1'] || !d['1.2'] || !d['1.3'] || !d['1.4']) p1 = false;
+            if (!d['2.1'] || !d['2.2'] || !d['2.3'] || !d['2.4']) p2 = false;
+            if (!d['3.1'] || !d['3.2'] || !d['3.3']) p3 = false;
+            if (!d['4.1'] || !d['4.2'] || !d['4.3'] || !d['4.4']) p4 = false;
+
+            const totalPct = Math.round((total / 15) * 100);
+            document.getElementById('total-checked').innerText = `${total}/15`;
+            document.getElementById('percent-txt').innerText = `${totalPct}%`;
+            document.getElementById('day-pct').innerText = `${total}/15 TUNTAS`;
+            
+            document.getElementById('radar-progress').setAttribute('stroke-dasharray', `${totalPct}, 100`);
+
+            let lulusCount = 0;
+            if(p1) lulusCount++; if(p2) lulusCount++; if(p3) lulusCount++; if(p4) lulusCount++;
+            document.getElementById('sektor-lulus').innerText = `${lulusCount}/4`;
+
+            const rank = document.getElementById('rank-title');
+            if(totalPct === 100) { rank.innerText = "PENAKLUK PUNCAK 🏔️"; rank.style.color = "#facc15"; }
+            else if(totalPct >= 70) { rank.innerText = "PEMANDU JALAN 🧭"; rank.style.color = "#ea580c"; }
+            else if(totalPct >= 40) { rank.innerText = "PENJELAJAH 🥾"; rank.style.color = "#f97316"; }
+            else if(totalPct > 0) { rank.innerText = "PENDAKI PEMULA 🎒"; rank.style.color = "#fdba74"; }
+            else { rank.innerText = "PEJALAN KAKI 🏕️"; rank.style.color = "#94a3b8"; }
+
+            document.getElementById('badge-1').className = p1 ? "badge-item unlocked" : "badge-item";
+            document.getElementById('badge-2').className = p2 ? "badge-item unlocked" : "badge-item";
+            document.getElementById('badge-3').className = p3 ? "badge-item unlocked" : "badge-item";
+            document.getElementById('badge-4').className = p4 ? "badge-item unlocked" : "badge-item";
+        }
+
+        function salinProgress() {
+            // Validasi: pastikan profil sudah diisi sebelum kirim laporan
+            if(!state.profile.nama || !state.profile.nik) {
+                showToast("Isi identitas (Nama/NIK) terlebih dahulu!");
+                openLoginModal();
+                return;
+            }
+
+            const d = state.data;
+            let total = Object.values(d).filter(v => v).length;
+            
+            // Format Laporan dengan Identitas
+            let txt = `### EDS - LEVEL SENIOR CLERK\n**Ekspedisi Puncak Kendali Diri (Learning Plan 2)**\n\n`;
+            txt += `👤 **Pendaki:** ${state.profile.nama}\n`;
+            txt += `🆔 **NIK:** ${state.profile.nik}\n`;
+            txt += `🏔️ **Ketinggian Misi:** ${Math.round((total/15)*100)}% (${total}/15 Jejak Terselesaikan)\n\n**Laporan Jalur Pendakian:**\n`;
+            
+            let p1 = Object.keys(d).filter(k => k.startsWith('1.') && d[k]).length;
+            let p2 = Object.keys(d).filter(k => k.startsWith('2.') && d[k]).length;
+            let p3 = Object.keys(d).filter(k => k.startsWith('3.') && d[k]).length;
+            let p4 = Object.keys(d).filter(k => k.startsWith('4.') && d[k]).length;
+            
+            txt += `- Pos 1 (Filter Kritik): ${p1}/4 ${p1===4 ? '✅ AMAN' : '⏳ Mendaki'}\n`;
+            txt += `- Pos 2 (Garis Batas): ${p2}/4 ${p2===4 ? '✅ AMAN' : '⏳ Mendaki'}\n`;
+            txt += `- Pos 3 (Fokus Logika): ${p3}/3 ${p3===3 ? '✅ AMAN' : '⏳ Mendaki'}\n`;
+            txt += `- Pos 4 (Manajemen Krisis): ${p4}/4 ${p4===4 ? '✅ AMAN' : '⏳ Mendaki'}\n`;
+
+            txt += `\nTetap fokus dan selesaikan pendakianmu! 🚀`;
+
+            const ta = document.createElement("textarea"); ta.value = txt; document.body.appendChild(ta); ta.select();
+            try { document.execCommand('copy'); showToast('LAPORAN DISALIN KE CLIPBOARD!'); } catch (e) {}
+            document.body.removeChild(ta);
+        }
+    </script>
+</body>
+</html>
